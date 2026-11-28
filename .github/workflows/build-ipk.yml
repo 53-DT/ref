@@ -1,0 +1,48 @@
+name: Build webOS IPK
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-ipk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Build web bundle
+        env:
+          WEBOS_BUNDLE: "true"
+        run: npm run build
+
+      - name: Stage webOS package directory
+        run: |
+          rm -rf build-ipk ipk-out
+          mkdir -p build-ipk ipk-out
+          cp -r dist/* build-ipk/
+          rm -rf build-ipk/assets/aistudio
+          cp webos/appinfo.json webos/icon.png webos/largeIcon.png build-ipk/
+
+      - name: Package .ipk with ares-package
+        run: npx --yes -p @webos-tools/cli ares-package build-ipk -o ipk-out
+
+      - name: Upload IPK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: deckfiles-webos-ipk
+          path: ipk-out/*.ipk
+          if-no-files-found: error

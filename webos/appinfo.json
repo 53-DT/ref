@@ -1,0 +1,16 @@
+{
+  "id": "com.deckfiles.app",
+  "version": "0.1.0",
+  "vendor": "DeckFiles",
+  "type": "web",
+  "main": "index.html",
+  "title": "DeckFiles",
+  "appDescription": "Minimal remote-friendly media files browser, SMB client, and adaptive video player.",
+  "icon": "icon.png",
+  "largeIcon": "largeIcon.png",
+  "iconColor": "#09090b",
+  "handlesRelaunch": false,
+  "disableBackHistoryAPI": true,
+  "supportGIP": false,
+  "requiredACG": []
+}

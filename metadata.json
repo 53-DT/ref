@@ -1,0 +1,8 @@
+{
+  "name": "DeckFiles",
+  "description": "Modular remote-friendly media files browser, SMB source client, and adaptive video player.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
